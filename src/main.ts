@@ -12,4 +12,7 @@ async function bootstrap() {
   );
   await app.listen(process.env.PORT ?? 3100);
 }
-bootstrap();
+bootstrap().catch((err) => {
+  console.error('Error starting the application', err);
+  process.exit(1);
+});
