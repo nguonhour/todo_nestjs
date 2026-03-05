@@ -9,6 +9,7 @@ import {
 } from '@nestjs/common';
 import { UserService } from './user.service';
 import { createUserDto } from './dto/create-user.dto';
+import { DobValidationPipe } from './pipes/dob-validation.pipe';
 
 @Controller('users')
 export class UsersController {
@@ -27,9 +28,12 @@ export class UsersController {
   }
 
   @Post()
-  createUser(@Body() body: createUserDto) {
+  createUser(
+    @Body() body: createUserDto,
+    @Body('dob', DobValidationPipe) dob: Date,
+  ) {
     console.log('[UsersController] POST /users', body);
-    return this.userService.createUser(body);
+    return this.userService.createUser({ ...body, dob });
   }
 
   @Patch(':username')

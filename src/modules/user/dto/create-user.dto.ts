@@ -1,4 +1,4 @@
-import { IsString, Matches, MinLength } from 'class-validator';
+import { IsString, Matches, MinLength, IsOptional } from 'class-validator';
 
 export class createUserDto {
   @IsString({ message: 'ឈ្មោះត្រូវតែជាអក្សរ' })
@@ -16,4 +16,7 @@ export class createUserDto {
       'លេខសំងាត់ត្រូវតែមានយ៉ាងហោចណាស់ 6 អក្សរ និងមានអក្សរធំ អក្សរតូច លេខ និងសញ្ញាពិសេស',
   })
   password: string;
+
+  @IsOptional()
+  dob?: string; // validated & transformed to Date by DobValidationPipe
 }

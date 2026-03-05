@@ -1,4 +1,11 @@
-import { Entity, PrimaryGeneratedColumn, Column, OneToMany } from 'typeorm';
+import {
+  Entity,
+  PrimaryGeneratedColumn,
+  Column,
+  OneToMany,
+  CreateDateColumn,
+  UpdateDateColumn,
+} from 'typeorm';
 import { Task } from '../task/task.entity';
 
 @Entity()
@@ -14,6 +21,15 @@ export class User {
 
   @Column()
   password: string;
+
+  @Column({ type: 'date', nullable: true })
+  dob: Date;
+
+  @CreateDateColumn()
+  createdAt: Date;
+
+  @UpdateDateColumn()
+  updatedAt: Date;
 
   @OneToMany(() => Task, (task) => task.user)
   tasks: Task[];
