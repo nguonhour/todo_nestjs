@@ -9,6 +9,5 @@ import { User } from './user.entity';
   controllers: [UsersController],
   providers: [UserService],
   exports: [TypeOrmModule],
-  // Add any other necessary configurations or modules
 })
 export class UserModule {}
